@@ -472,6 +472,7 @@
       <li><span class="num">2</span><div>
         <p class="howto-title">Copie le texte de la facture</p>
         <p>Clique sur le bouton <strong>Copier le texte</strong>. Les coordonnées de Thomas sont déjà dedans.</p>
+        <p>Prépare avant : ton taux horaire, et la liste de tes élèves du mois avec le nombre d'heures de cours de chacun. ChatGPT te les demandera et fera les calculs.</p>
         <div class="prompt-box">
           <pre id="prompt-facture">Tu es mon assistant de facturation. Je suis professeur d'arabe coranique en ligne et je dois faire ma facture du mois pour Thomas Saint-Louis.
 
@@ -487,16 +488,22 @@ Numéro de facture (1 pour ta première facture, puis 2, 3, 4… sans sauter de 
 Date de la facture (le jour où tu la fais) :
 Mois facturé :
 
-Montant de la facture en € :
+Taux horaire en € (ce que tu touches pour 1 heure de cours) :
+Élèves du mois (un élève par ligne : prénom et nom de l'élève, puis le nombre d'heures de cours que tu lui as données ce mois-ci) :
+-
+-
+-
 
 Moyen de paiement : Virement / PayPal / Wise / Autre
 Informations de paiement (IBAN ou RIB + BIC, ou email PayPal, ou email Wise…) :
 
-ÉTAPE 2 — Vérifie
-Quand j'ai répondu, vérifie qu'il ne manque rien. S'il manque une information obligatoire, redemande-la. N'invente jamais une information.
+ÉTAPE 2 — Calcule et fais-moi vérifier
+Quand j'ai répondu, vérifie qu'il ne manque rien. S'il manque une information obligatoire (mon taux horaire, ou les heures d'un élève), redemande-la. N'invente jamais une information, un élève, un nombre d'heures ni un taux horaire.
+Pour chaque élève, calcule : nombre d'heures × mon taux horaire = montant. Si j'écris des minutes, convertis en heures (1 h 30 = 1,5 h ; 45 min = 0,75 h). Puis additionne les montants de tous les élèves pour obtenir le total. Calcule avec précision.
+Montre-moi ce tableau dans la conversation : Élève | Heures | Taux horaire | Montant, puis le total. Demande-moi : "Est-ce que tout est juste ?". Ne crée le PDF qu'après mon accord.
 
 ÉTAPE 3 — Crée la facture en PDF
-Une seule page A4, en français, mise en page sobre, sans logo, sans couleurs vives, sans emoji.
+Une page A4, en français, mise en page sobre, sans logo, sans couleurs vives, sans emoji.
 - Titre : "FACTURE N° [numéro]" et la date.
 - En haut à gauche : mes informations. Si j'ai écrit "aucun" pour le numéro d'entreprise, n'affiche pas cette ligne.
 - En haut à droite, le client (ne pas modifier) :
@@ -504,7 +511,7 @@ Une seule page A4, en français, mise en page sobre, sans logo, sans couleurs vi
   246 avenue de Fronton, 31200 Toulouse, France
   SIRET : 847 639 077 00035
 - Intitulé : "Cours d'arabe coranique en ligne — [mois facturé]".
-- Tableau simple : Désignation | Montant. Une seule ligne, puis "Total à payer". Reprends exactement le montant que je t'ai donné, sans rien calculer ni modifier. En euros, avec 2 décimales (ex : 156,00 €).
+- Tableau : Élève | Heures | Taux horaire | Montant. Une ligne par élève, puis une dernière ligne "Total à payer". Reprends exactement les chiffres que j'ai validés à l'étape 2. Montants en euros, avec 2 décimales (ex : 156,00 €).
 - Encadré "Moyen de paiement" avec uniquement le moyen que j'ai choisi et ses informations.
 - Mentions en bas de page :
   "TVA non applicable — prestataire établi hors de France."
@@ -517,7 +524,7 @@ Donne-moi ensuite le lien de téléchargement du PDF, nommé : Facture_[mon nom]
       </div></li>
       <li><span class="num">3</span><div>
         <p class="howto-title">Vérifie et télécharge le PDF</p>
-        <p>Relis ton nom, le total et ton moyen de paiement. Si tout est juste, télécharge le PDF. Le mois suivant, tu recommences avec le numéro de facture suivant (1, puis 2, puis 3…).</p>
+        <p>Relis ton nom, chaque élève (heures et montant), le total et ton moyen de paiement. Si tout est juste, télécharge le PDF. Le mois suivant, tu recommences avec le numéro de facture suivant (1, puis 2, puis 3…).</p>
       </div></li>
       <li><span class="num">4</span><div>
         <p class="howto-title">Envoie ta facture à Thomas</p>
